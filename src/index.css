@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f0f3f8;
+    color: #1a2235;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ─── Typography & Hierarchy ──────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+[class~="text-xs"]   { font-size: 14px; line-height: 1.4; }
+[class~="text-[11px]"] { font-size: 12px; }
+[class~="text-[10px]"] { font-size: 11px; }
+
+/* ─── High contrast, crisp text colors ──────────────── */
+[class*="text-gray-400"] { color: #64748b; }
+[class*="text-gray-500"] { color: #475569; }
+[class*="text-gray-600"] { color: #334155; }
+[class*="text-gray-700"] { color: #1e293b; }
+[class*="text-gray-800"] { color: #0f172a; }
+
+/* ─── Rectangular with subtle curves (8px) for buttons/inputs ─── */
+button:not([class*="rounded-full"]):not([class*="rounded-none"]):not([class*="w-6 h-6 rounded-full"]):not([class*="w-8 h-8 rounded-full"]) {
+  border-radius: 8px !important;
+}
+
+input:not([class*="rounded-full"]),
+select:not([class*="rounded-full"]),
+textarea {
+  border-radius: 8px !important;
+}
+
+/* ─── Cards: pure white bg, NO border, NO shadow ─────────── */
+div[class*="bg-white"] {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ─── Hide scrollbars on navigation and clean surfaces ── */
+.no-scrollbar::-webkit-scrollbar,
+aside::-webkit-scrollbar,
+aside *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar,
+aside,
+aside * {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* ─── In-container tabs (segmented control as seen in reference image 5cf9cb1f) ─── */
+.tab-container {
+  background-color: #f1f3f7;
+  padding: 3px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tab-btn-active {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  border-radius: 6px !important;
+  padding: 6px 14px;
+  font-size: 13px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.tab-btn-inactive {
+  background-color: transparent;
+  color: #475569;
+  font-weight: 500;
+  border-radius: 6px !important;
+  padding: 6px 14px;
+  font-size: 13px;
+  transition: all 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.tab-btn-inactive:hover {
+  color: #0f172a;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Main screen thicker tab bars ─── */
+.main-tab-rail {
+  background-color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.main-tab-item {
+  padding: 10px 18px;
+  border-radius: 8px !important;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.main-tab-item-active {
+  background-color: #2a52be;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.main-tab-item-inactive {
+  background-color: transparent;
+  color: #475569;
+}
+.main-tab-item-inactive:hover {
+  color: #0f172a;
+  background-color: #f1f4f9;
+}
+
+/* ─── Tables ─────────────────────────────────────────── */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px !important;
+}
+table thead {
+  background-color: #f1f4f9 !important;
+  color: #1e293b !important;
+}
+table th {
+  background-color: #f1f4f9 !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 11px 16px !important;
+}
+table td {
+  color: #1e293b;
+  font-size: 13px !important;
+  padding: 11px 16px !important;
+}
+table tbody tr { transition: background-color 100ms ease; }
+table tbody tr:hover { background-color: #f8fafc; }
+table tbody tr + tr td { border-top: 1px solid #edf1f7; }
+
+div[class*="border"][class*="rounded-"]:has(> table) {
+  border-color: transparent !important;
+}
+
+/* ─── Dialogs / Modals (Adopt clean rectangular UI) ──── */
+[class~="fixed"][class~="inset-0"][class~="z-50"]:has(> div[class*="bg-white"]) {
+  padding: clamp(16px, 3vw, 32px) !important;
+  background-color: rgb(15 23 42 / 45%) !important;
+  backdrop-filter: blur(4px);
+}
+[class~="fixed"][class~="inset-0"][class~="z-50"] > div[class*="bg-white"] {
+  border-color: transparent !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgb(15 23 42 / 20%) !important;
+  max-height: calc(100vh - 48px) !important;
+}
+
+/* ─── Global Scrollbars ──────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ─── Focus rings ────────────────────────────────────── */
+input:focus, textarea:focus, select:focus, button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(42, 82, 190, 0.25);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 160ms ease both;
+}
