@@ -100,7 +100,7 @@ export default function AppSidebar({
   // Section 3: Operations & Finance
   const financeNavItems = [
     { id: 'cashier', label: 'Cashier & POS', icon: CreditCard, badge: patientQueueCount['cashier'] || 6 },
-    { id: 'nhif', label: 'NHIF Claims', icon: ShieldCheck, badge: patientQueueCount['nhif'] || 21 },
+    { id: 'nhif', label: 'Insurance & Claims', icon: ShieldCheck, badge: patientQueueCount['nhif'] || 21 },
     { id: 'inventory', label: 'Store Stock', icon: Package },
     { id: 'reports', label: 'Analytics', icon: BarChart3 },
     { id: 'settings', label: 'Settings', icon: Settings, show: isAdmin },
