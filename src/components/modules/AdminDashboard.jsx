@@ -536,14 +536,14 @@ export default function AdminDashboard({
 
       {/* TAB 3: PERMISSIONS */}
       {activeTab === 'rbac_permissions' && (
-        <div className="bg-white rounded-2xl p-5 space-y-3 lg:min-h-[70vh]">
-          <div>
+        <div className="bg-white rounded-2xl p-0 space-y-3 lg:min-h-[70vh]">
+          <div className="px-5 pt-3">
             <h2 className="text-lg font-semibold text-gray-900">Department Role Policy</h2>
             <p className="text-[11px] text-gray-400 font-normal">Automated cadre routing on login</p>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-md">
               <thead className="bg-[#f0f3f8] text-gray-600 font-medium">
                 <tr>
                   <th className="py-2.5 px-3">Role</th>

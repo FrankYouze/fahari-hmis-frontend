@@ -3,6 +3,7 @@ import AppSidebar from './components/layout/AppSidebar';
 import AppHeader from './components/layout/AppHeader';
 import PatientFileDrawer from './components/layout/PatientFileDrawer';
 import AssignForwardModal from './components/layout/AssignForwardModal';
+import PatientRegistrationForm from './components/layout/PatientRegistrationForm';
 import LoginPage from './components/auth/LoginPage';
 
 // Department Modules
@@ -74,13 +75,6 @@ export default function App() {
 
   // Add Patient modal state (triggered by "+ Add Patient" button on top bar)
   const [showAddPatientModal, setShowAddPatientModal] = useState(false);
-  const [newPatientForm, setNewPatientForm] = useState({
-    name: '',
-    phone: '',
-    gender: 'Female',
-    payer: 'UNINSURED',
-    department: 'DOCTORS'
-  });
 
   // Patient queue counters across departments
   const [queueCounts, setQueueCounts] = useState({
@@ -183,12 +177,11 @@ export default function App() {
     }
   };
 
-  const handleAddPatientSubmit = (e) => {
-    e.preventDefault();
-    if (!newPatientForm.name) return;
-    showToast(`Patient "${newPatientForm.name}" registered with MRN ${Math.floor(Math.random() * 89 + 10)} 05 21`);
+  const handleAddPatientSubmit = (form) => {
+    const fullName = [form.firstName, form.middleName, form.lastName].filter(Boolean).join(' ').toUpperCase();
+    const mrn = `${Math.floor(Math.random() * 89 + 10)} 05 21`;
+    showToast(`Patient "${fullName}" registered with MRN ${mrn} and routed to ${form.department}`);
     setShowAddPatientModal(false);
-    setNewPatientForm({ name: '', phone: '', gender: 'Female', payer: 'UNINSURED', department: 'DOCTORS' });
   };
 
   // Module Title mapper
@@ -370,13 +363,14 @@ export default function App() {
       {/* Add Patient Modal (Triggered by "+ Add Patient" green button on Main Top Bar) */}
       {showAddPatientModal && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl w-full max-w-md overflow-hidden animate-fade-up shadow-xl">
-            <div className="p-4 sm:p-5 bg-[#f0f3f8] flex items-center justify-between">
+          <div className="bg-white rounded-2xl w-full max-w-5xl overflow-hidden animate-fade-up shadow-xl flex flex-col">
+            <div className="p-5 bg-[#f0f3f8] flex items-center justify-between shrink-0">
               <div>
-                <h3 className="text-sm font-bold text-gray-900">Add New Patient</h3>
-                <p className="text-xs text-gray-500 font-normal">Create patient file and assign visit</p>
+                <h3 className="text-sm font-bold text-gray-900">Register New Patient</h3>
+                <p className="text-xs text-gray-500 font-normal">Create comprehensive patient file and assign visit</p>
               </div>
               <button
+                type="button"
                 onClick={() => setShowAddPatientModal(false)}
                 className="p-1.5 text-gray-400 hover:text-gray-700 bg-white rounded-lg transition"
               >
@@ -384,87 +378,14 @@ export default function App() {
               </button>
             </div>
 
-            <form onSubmit={handleAddPatientSubmit} className="p-5 space-y-3.5 text-xs">
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Full Patient Name *</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Claudia Kamili Kombe"
-                  value={newPatientForm.name}
-                  onChange={(e) => setNewPatientForm({ ...newPatientForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#f0f3f8] rounded-lg border-0 text-xs sm:text-sm text-gray-900 font-normal"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Phone Number</label>
-                  <input
-                    type="text"
-                    placeholder="0755297783"
-                    value={newPatientForm.phone}
-                    onChange={(e) => setNewPatientForm({ ...newPatientForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f0f3f8] rounded-lg border-0 text-xs sm:text-sm font-mono text-gray-800"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Gender</label>
-                  <select
-                    value={newPatientForm.gender}
-                    onChange={(e) => setNewPatientForm({ ...newPatientForm, gender: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f0f3f8] rounded-lg border-0 text-xs sm:text-sm text-gray-800"
-                  >
-                    <option value="Female">Female</option>
-                    <option value="Male">Male</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Payer Scheme</label>
-                  <select
-                    value={newPatientForm.payer}
-                    onChange={(e) => setNewPatientForm({ ...newPatientForm, payer: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f0f3f8] rounded-lg border-0 text-xs sm:text-sm text-gray-800"
-                  >
-                    <option value="UNINSURED">Cash / Uninsured</option>
-                    <option value="NHIF">NHIF Insured</option>
-                    <option value="STRATERGY">Strategis Insurance</option>
-                    <option value="JUBILEE">Jubilee</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Route to Desk</label>
-                  <select
-                    value={newPatientForm.department}
-                    onChange={(e) => setNewPatientForm({ ...newPatientForm, department: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f0f3f8] rounded-lg border-0 text-xs sm:text-sm text-gray-800"
-                  >
-                    <option value="NURSE">Triage Nurse</option>
-                    <option value="DOCTORS">Doctor OPD</option>
-                    <option value="LABORATORY">Laboratory</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowAddPatientModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-gray-600 hover:bg-gray-100 rounded-lg"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#2a52be] hover:bg-[#2345a3] rounded-lg transition shadow-xs"
-                >
-                  Register & Assign
-                </button>
-              </div>
-            </form>
+            <div className="p-6 overflow-y-auto">
+              <PatientRegistrationForm
+                showRouting={true}
+                submitLabel="Register & Assign"
+                onSubmit={handleAddPatientSubmit}
+                onCancel={() => setShowAddPatientModal(false)}
+              />
+            </div>
           </div>
         </div>
       )}
